@@ -13,6 +13,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/processus",
     "/blog",
     "/contact",
+    "/legal/confidentialite",
+    "/legal/conditions",
+    "/legal/cookies",
   ];
 
   return [

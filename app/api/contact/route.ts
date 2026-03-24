@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { contactSchema } from "@/lib/validation/contact";
+import { sendContactEmail } from "@/lib/email/send-contact-email";
 
 const rateMap = new Map<string, { count: number; at: number }>();
 const WINDOW_MS = 60_000;
@@ -23,7 +24,13 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "Trop de requêtes, réessayez plus tard." }, { status: 429 });
   }
 
-  const payload = await req.json();
+  let payload: unknown;
+  try {
+    payload = await req.json();
+  } catch {
+    return NextResponse.json({ error: "Corps de requête invalide." }, { status: 400 });
+  }
+
   const parsed = contactSchema.safeParse(payload);
   if (!parsed.success) {
     return NextResponse.json({ error: "Formulaire invalide." }, { status: 400 });
@@ -32,6 +39,10 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: true }, { status: 200 });
   }
 
-  // TODO: connecter un service email/CRM (Resend, Brevo, HubSpot, etc.)
+  const result = await sendContactEmail(parsed.data);
+  if (!result.ok) {
+    return NextResponse.json({ error: "Envoi impossible pour le moment." }, { status: 502 });
+  }
+
   return NextResponse.json({ ok: true }, { status: 200 });
 }

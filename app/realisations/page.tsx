@@ -1,29 +1,32 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { PortfolioGrid } from "@/components/realisations/PortfolioGrid";
 import { projects } from "@/content/site-content";
-import { buildMetadata } from "@/lib/seo";
+import { buildBreadcrumbJsonLd, buildMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
   title: "Nos réalisations CRM ERP E-commerce",
-  description: "Études de cas avec résultats chiffrés.",
+  description: "Études de cas avec résultats chiffrés — filtres par type et secteur.",
   path: "/realisations",
 });
 
 export default function RealisationsPage() {
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: "Accueil", path: "/" },
+    { name: "Réalisations", path: "/realisations" },
+  ]);
+
   return (
-    <main className="mx-auto max-w-6xl px-4 py-14 md:px-6">
-      <h1 className="text-4xl font-bold">Nos réalisations</h1>
-      <div className="mt-8 grid gap-4 md:grid-cols-3">
-        {projects.map((project) => (
-          <article key={project.slug} className="rounded-xl border bg-white p-5">
-            <p className="text-xs text-slate-500">{project.type} · {project.sector}</p>
-            <h2 className="mt-2 text-lg font-semibold">{project.title}</h2>
-            <p className="mt-1 text-sm text-slate-600">{project.result}</p>
-            <Link href={`/realisations/${project.slug}`} className="mt-4 inline-block text-sm font-semibold text-blue-700">
-              Voir le cas
-            </Link>
-          </article>
-        ))}
+    <main className="mx-auto max-w-7xl px-4 py-14 lg:px-8">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
+      <h1 className="text-4xl font-bold tracking-tight text-foreground">Nos réalisations</h1>
+      <p className="mt-2 max-w-2xl text-muted-foreground">
+        Projets CRM, ERP et e-commerce livrés avec des résultats mesurables. Utilisez les filtres pour affiner.
+      </p>
+      <div className="mt-10">
+        <PortfolioGrid projects={projects} />
       </div>
     </main>
   );

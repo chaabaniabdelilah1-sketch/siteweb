@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { serviceCards, stats, testimonials, pricingPlans, faqItems, features, trustedCompanies } from "@/content/site-content";
@@ -255,11 +256,16 @@ export function SocialProofSection() {
           <p className="text-center text-sm text-muted-foreground">
             Ils nous font confiance
           </p>
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-8 opacity-60 grayscale">
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-8 opacity-70 grayscale transition-opacity hover:opacity-100 hover:grayscale-0">
             {trustedCompanies.map((company) => (
-              <span key={company} className="text-lg font-semibold text-foreground">
-                {company}
-              </span>
+              <Image
+                key={company.name}
+                src={company.logo}
+                alt={company.name}
+                width={140}
+                height={40}
+                className="h-8 w-auto object-contain"
+              />
             ))}
           </div>
         </div>

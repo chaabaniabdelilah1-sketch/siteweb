@@ -1,13 +1,15 @@
 "use client";
 
 import Link from "next/link";
-import { useState, useEffect } from "react";
-import { navItems } from "@/lib/site-config";
+import { useState, useEffect, useRef } from "react";
+import { navItems, serviceNavLinks } from "@/lib/site-config";
 import { ThemeToggle } from "@/components/common/ThemeToggle";
 
 export function Header() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [servicesOpen, setServicesOpen] = useState(false);
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -17,12 +19,19 @@ export function Header() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  const openServices = () => {
+    if (closeTimer.current) clearTimeout(closeTimer.current);
+    setServicesOpen(true);
+  };
+
+  const scheduleCloseServices = () => {
+    closeTimer.current = setTimeout(() => setServicesOpen(false), 150);
+  };
+
   return (
     <header
       className={`sticky top-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? "border-b border-border bg-background/80 backdrop-blur-xl"
-          : "bg-transparent"
+        scrolled ? "border-b border-border bg-background/80 backdrop-blur-xl" : "bg-transparent"
       }`}
     >
       <div className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between px-4 lg:px-8">
@@ -32,8 +41,43 @@ export function Header() {
           </div>
           <span className="text-lg font-semibold text-foreground">NexaFlow</span>
         </Link>
-        
+
         <nav className="hidden items-center gap-1 lg:flex">
+          <div
+            className="relative"
+            onMouseEnter={openServices}
+            onMouseLeave={scheduleCloseServices}
+          >
+            <button
+              type="button"
+              className="flex items-center gap-1 rounded-lg px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+              aria-expanded={servicesOpen}
+              aria-haspopup="true"
+            >
+              Services
+              <svg className="h-4 w-4 opacity-70" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            {servicesOpen ? (
+              <div className="absolute left-0 top-full z-50 pt-2">
+                <div className="grid min-w-[520px] grid-cols-3 gap-0 overflow-hidden rounded-xl border border-border bg-card p-2 shadow-xl">
+                  {serviceNavLinks.map((s) => (
+                    <Link
+                      key={s.href}
+                      href={s.href}
+                      className="rounded-lg p-4 transition-colors hover:bg-accent"
+                      onClick={() => setServicesOpen(false)}
+                    >
+                      <p className="font-semibold text-foreground">{s.label}</p>
+                      <p className="mt-1 text-xs leading-snug text-muted-foreground">{s.description}</p>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            ) : null}
+          </div>
+
           {navItems.map((item) => (
             <Link
               key={item.href}
@@ -65,12 +109,7 @@ export function Header() {
             onClick={() => setOpen((v) => !v)}
             aria-label="Ouvrir le menu"
           >
-            <svg
-              className="h-5 w-5 text-foreground"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
+            <svg className="h-5 w-5 text-foreground" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               {open ? (
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
               ) : (
@@ -81,14 +120,26 @@ export function Header() {
         </div>
       </div>
 
-      {/* Mobile menu */}
       <div
         className={`overflow-hidden transition-all duration-300 lg:hidden ${
-          open ? "max-h-96 border-t border-border" : "max-h-0"
+          open ? "max-h-[32rem] border-t border-border" : "max-h-0"
         }`}
       >
         <div className="bg-background px-4 py-4">
           <div className="flex flex-col gap-1">
+            <p className="px-3 py-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+              Services
+            </p>
+            {serviceNavLinks.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                onClick={() => setOpen(false)}
+                className="rounded-lg px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+              >
+                {item.label}
+              </Link>
+            ))}
             {navItems.map((item) => (
               <Link
                 key={item.href}

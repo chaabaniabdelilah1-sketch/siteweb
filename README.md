@@ -1,80 +1,59 @@
-# Site Agence SaaS (MVP marketing)
+# NexaFlow — Site agence (Next.js 14)
 
-Application Next.js 14 pour une agence CRM/ERP/E-commerce, orientee generation de leads.
+Application marketing pour une agence CRM / ERP / e-commerce : génération de leads, SEO, conformité cookies (RGPD), envoi d’e-mails via Resend.
 
 ## Stack
-- Next.js 14 (App Router), TypeScript, Tailwind CSS
-- Framer Motion pour micro-animations
-- React Hook Form + Zod pour validation formulaire
 
-## Lancer en local
+- Next.js 14 (App Router), TypeScript, Tailwind CSS
+- React Hook Form + Zod (formulaire contact)
+- Resend (e-mails transactionnels `/api/contact`)
+- Framer Motion (animations)
+
+## Démarrage
+
 1. Copier `.env.example` vers `.env.local`
-2. Installer les dependances:
-   - `npm install`
-3. Demarrer:
-   - `npm run dev`
+2. `npm install`
+3. `npm run dev` → [http://localhost:3000](http://localhost:3000)
+
+## Variables d’environnement
+
+Voir `.env.example`. Points clés :
+
+| Variable | Rôle |
+|----------|------|
+| `NEXT_PUBLIC_SITE_URL` | URL canonique (SEO, métadonnées, JSON-LD) |
+| `NEXT_PUBLIC_CONTACT_EMAIL` | E-mail affiché sur le site |
+| `RESEND_API_KEY` | Clé API [Resend](https://resend.com) |
+| `EMAIL_FROM` | Expéditeur vérifié (ex. `NexaFlow <contact@votredomaine.com>`) |
+| `CONTACT_TO_EMAIL` | Destinataire des messages du formulaire |
+| `NEXT_PUBLIC_GA_MEASUREMENT_ID` | Google Analytics 4 (chargé **après** consentement cookies) |
+| `NEXT_PUBLIC_GOOGLE_MAPS_EMBED_URL` | iframe Maps (page contact) |
+| `NEXT_PUBLIC_CALENDLY_URL` | iframe Calendly (page contact) |
+
+Sans `RESEND_API_KEY` + `EMAIL_FROM` + `CONTACT_TO_EMAIL`, l’API contact répond encore `200` mais n’envoie pas d’e-mail (mode développement).
+
+## Structure utile
+
+- `app/` — pages, `opengraph-image.tsx` (OG dynamique), API `app/api/contact/route.ts`
+- `components/` — layout, sections, `analytics/CookieConsent.tsx`, `realisations/PortfolioGrid.tsx`
+- `content/` — données typées (`types.ts`, `marketing.ts`, `projects.ts`, `blog.ts`), export via `site-content.ts`
+- `lib/env.ts` — variables typées ; `lib/email/send-contact-email.ts` — Resend ; `lib/structured-data.ts` — JSON-LD
+- `app/legal/*` — politique confidentialité, CGU, cookies
 
 ## Scripts
-- `npm run dev` : serveur de dev
-- `npm run build` : build production
-- `npm run start` : serveur production
-- `npm run lint` : lint
 
-## Architecture
-- `app/` pages principales + route API `app/api/contact/route.ts`
-- `components/` layout, sections, formulaire
-- `content/site-content.ts` donnees marketing V1
-- `lib/` configuration site, SEO, validation
+- `npm run dev` — développement
+- `npm run build` — build production
+- `npm run start` — serveur production
+- `npm run lint` — ESLint
 
-## Mapping monfichier.md -> implementation
-- Accueil Hero/Stats/Solutions/Temoignages/CTA: `app/page.tsx`, `components/sections/HomeSections.tsx`
-- Services CRM/ERP/E-commerce: `app/services/*/page.tsx`
-- Realisations + detail: `app/realisations/page.tsx`, `app/realisations/[slug]/page.tsx`
-- A propos: `app/a-propos/page.tsx`
-- Processus: `app/processus/page.tsx`
-- Blog + article: `app/blog/page.tsx`, `app/blog/[slug]/page.tsx`
-- Contact & devis: `app/contact/page.tsx`, `components/forms/ContactForm.tsx`, `app/api/contact/route.ts`
-- SEO technique: `lib/seo.ts`, `app/sitemap.ts`, `app/robots.ts`, `public/manifest.webmanifest`
+## Déploiement (Vercel)
 
-## Deploiement (Vercel)
-1. Creer un projet Vercel et connecter le repo.
-2. Definir les variables d'environnement (`.env.example`).
-3. Lancer un premier deploiement.
-4. Configurer domaine custom + HTTPS.
-5. Soumettre `https://votre-domaine/sitemap.xml` dans Google Search Console.
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+1. Importer le dépôt, définir les variables d’environnement (identiques à `.env.example` selon besoin).
+2. Domaine personnalisé + HTTPS.
+3. Vérifier le domaine d’envoi dans Resend pour `EMAIL_FROM`.
+4. Google Search Console : soumettre `https://<domaine>/sitemap.xml`.
 
-## Getting Started
+## Pistes d’évolution
 
-First, run the development server:
-
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+Voir [PLAN-DEVELOPPEMENT.md](./PLAN-DEVELOPPEMENT.md) (CMS blog MDX/Sanity, lead magnets PDF, tests E2E, Sentry, etc.).

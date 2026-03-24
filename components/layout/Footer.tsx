@@ -117,12 +117,24 @@ export function Footer() {
           <p className="text-sm text-muted-foreground">
             {new Date().getFullYear()} {siteConfig.name}. Tous droits reserves.
           </p>
-          <div className="flex gap-6">
-            <Link href="#" className="text-sm text-muted-foreground transition-colors hover:text-foreground">
-              Politique de confidentialite
+          <div className="flex flex-wrap gap-4 md:gap-6">
+            <Link
+              href="/legal/confidentialite"
+              className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+            >
+              Confidentialité
             </Link>
-            <Link href="#" className="text-sm text-muted-foreground transition-colors hover:text-foreground">
-              Conditions d&apos;utilisation
+            <Link
+              href="/legal/conditions"
+              className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+            >
+              CGU
+            </Link>
+            <Link
+              href="/legal/cookies"
+              className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+            >
+              Cookies
             </Link>
           </div>
         </div>
