@@ -1,0 +1,10 @@
+{
+  "name": "NexaFlow Agency",
+  "short_name": "NexaFlow",
+  "description": "Agence CRM, ERP et E-commerce sur mesure",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#1d4ed8",
+  "icons": []
+}

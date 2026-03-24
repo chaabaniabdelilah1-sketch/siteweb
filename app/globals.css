@@ -1,0 +1,27 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: "Bricolage Grotesque", sans-serif;
+  --font-body: "DM Sans", sans-serif;
+}
+
+body {
+  min-height: 100vh;
+}
+
+@layer base {
+  h1, h2, h3 {
+    font-family: var(--font-display), sans-serif;
+  }
+}
+
+@layer components {
+  .input {
+    @apply h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm outline-none transition;
+  }
+  .input:focus {
+    @apply border-blue-500 ring-2 ring-blue-100;
+  }
+}
