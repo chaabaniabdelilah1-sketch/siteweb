@@ -5,7 +5,7 @@ const csp = [
   "style-src 'self' 'unsafe-inline'",
   "font-src 'self' data: https://fonts.gstatic.com",
   "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com",
-  "connect-src 'self' https: https://www.google-analytics.com https://region1.google-analytics.com",
+  "connect-src 'self' https: https://www.google-analytics.com https://region1.google-analytics.com https://*.vercel.com",
   "frame-src 'self' https://www.google.com https://www.google.com/maps https://maps.google.com https://calendly.com https://*.calendly.com",
 ].join("; ");
 
